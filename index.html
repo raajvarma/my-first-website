@@ -11,127 +11,356 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-body {
-    background: #080808;
-    color: white;
     font-family: Arial, sans-serif;
 }
 
+body {
+    background: #080d19;
+    color: white;
+}
+
 header {
-    background: #111;
-    padding: 25px;
-    text-align: center;
+    background: #111a2d;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     border-bottom: 2px solid gold;
 }
 
-header h1 {
+.logo {
     color: gold;
-    font-size: 32px;
+    font-size: 26px;
+    font-weight: bold;
 }
 
-header p {
-    color: #ccc;
-    margin-top: 8px;
+button {
+    background: gold;
+    color: black;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    padding: 18px;
-    background: #191919;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: gold;
-    text-decoration: none;
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
 }
 
 .hero {
     text-align: center;
-    padding: 65px 20px;
+    padding: 60px 15px;
+    background: linear-gradient(135deg,#172747,#10121e);
+    border-radius: 15px;
+    margin-top: 25px;
 }
 
-.hero h2 {
+.hero h1 {
     color: gold;
-    font-size: 30px;
+    font-size: 38px;
     margin-bottom: 15px;
 }
 
 .hero p {
-    color: #ccc;
-    line-height: 1.7;
+    color: #ddd;
+    line-height: 1.8;
 }
 
-.box {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 30px;
-    background: #171717;
-    border: 1px solid gold;
+.card {
+    background: #172238;
+    padding: 25px;
     border-radius: 12px;
-    text-align: center;
+    margin-top: 25px;
+    border: 1px solid #34415b;
 }
 
-.box h2 {
-    color: gold;
-    margin-bottom: 15px;
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 7px;
+    border: 1px solid #777;
+    font-size: 16px;
+}
+
+#dashboard {
+    display: none;
+}
+
+#login {
+    display: block;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 30px;
     color: #aaa;
-    border-top: 1px solid #444;
-    margin-top: 50px;
 }
 
-@media(max-width:600px) {
-    header h1 {
-        font-size: 25px;
-    }
-
-    .hero h2 {
-        font-size: 23px;
-    }
+.gold {
+    color: gold;
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>👑 KALYAN KING 👑</h1>
-    <p>Welcome To Our Website</p>
+    <div class="logo">👑 KALYAN KING</div>
+    <button onclick="logout()" id="logoutBtn"
+    style="display:none">Logout</button>
 </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-</nav>
+<div class="container">
 
-<section class="hero" id="home">
-    <h2>WELCOME TO KALYAN KING</h2>
-    <p>हमारी वेबसाइट में आपका स्वागत है।</p>
+<section class="hero">
+    <h1>WELCOME TO KALYAN KING</h1>
+    <p>
+        आपका स्वागत है Kalyan King में।<br>
+        सुरक्षित लॉगिन और अपना अकाउंट मैनेज करें।
+    </p>
 </section>
 
-<section class="box" id="about">
-    <h2>About Us</h2>
-    <p>Kalyan King की आधिकारिक जानकारी वेबसाइट।</p>
+<!-- LOGIN -->
+
+<section class="card" id="login">
+
+    <h2 class="gold">Mobile Login</h2>
+
+    <p>अपना मोबाइल नंबर दर्ज करें।</p>
+
+    <input
+    type="tel"
+    id="phone"
+    placeholder="+91 मोबाइल नंबर"
+    maxlength="13">
+
+    <div id="recaptcha-container"></div>
+
+    <button onclick="sendOTP()">
+        Send OTP
+    </button>
+
+    <div id="otpSection" style="display:none">
+
+        <input
+        type="text"
+        id="otp"
+        placeholder="Enter OTP"
+        maxlength="6">
+
+        <button onclick="verifyOTP()">
+            Verify OTP
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
 </section>
 
-<section class="box" id="contact">
-    <h2>Contact Us</h2>
-    <p>हमसे संपर्क करने के लिए जल्द ही जानकारी उपलब्ध होगी।</p>
+<!-- DASHBOARD -->
+
+<section class="card" id="dashboard">
+
+    <h2 class="gold">My Dashboard</h2>
+
+    <br>
+
+    <h3>Welcome!</h3>
+
+    <p id="userPhone"></p>
+
+    <br>
+
+    <div class="card">
+        <h3 class="gold">My Profile</h3>
+        <p>आपका अकाउंट सफलतापूर्वक लॉगिन हो गया है।</p>
+    </div>
+
+    <div class="card">
+        <h3 class="gold">Account Status</h3>
+        <p>Account Active</p>
+    </div>
+
 </section>
+
+</div>
 
 <footer>
-    © 2026 Kalyan King
+    © 2026 Kalyan King | All Rights Reserved
 </footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+    getAuth,
+    RecaptchaVerifier,
+    signInWithPhoneNumber,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+
+    apiKey: "APNI_API_KEY_YAHAN",
+    authDomain: "APNA_AUTH_DOMAIN",
+    projectId: "APNA_PROJECT_ID",
+    storageBucket: "APNA_STORAGE_BUCKET",
+    messagingSenderId: "APNA_SENDER_ID",
+    appId: "APNA_APP_ID"
+
+};
+
+
+/* INITIALIZE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+auth.languageCode = "hi";
+
+let confirmationResult;
+
+
+/* SEND OTP */
+
+window.sendOTP = async function() {
+
+    const phone =
+    document.getElementById("phone").value.trim();
+
+    const message =
+    document.getElementById("message");
+
+    if (!/^\+91[6-9]\d{9}$/.test(phone)) {
+        message.innerText =
+        "सही मोबाइल नंबर +91 के साथ डालें।";
+        return;
+    }
+
+    try {
+
+        window.recaptchaVerifier =
+        new RecaptchaVerifier(auth,
+        "recaptcha-container", {
+            size: "normal"
+        });
+
+        await window.recaptchaVerifier.render();
+
+        confirmationResult =
+        await signInWithPhoneNumber(
+            auth,
+            phone,
+            window.recaptchaVerifier
+        );
+
+        document.getElementById("otpSection")
+        .style.display = "block";
+
+        message.innerText =
+        "OTP भेज दिया गया है।";
+
+    } catch(error) {
+
+        message.innerText =
+        "Error: " + error.message;
+
+        if (window.recaptchaVerifier) {
+            window.recaptchaVerifier.clear();
+            window.recaptchaVerifier = null;
+        }
+
+    }
+
+};
+
+
+/* VERIFY OTP */
+
+window.verifyOTP = async function() {
+
+    const otp =
+    document.getElementById("otp").value.trim();
+
+    try {
+
+        if (!confirmationResult) {
+            throw new Error("पहले OTP भेजें।");
+        }
+
+        await confirmationResult.confirm(otp);
+
+        document.getElementById("message")
+        .innerText = "Login Successful!";
+
+    } catch(error) {
+
+        document.getElementById("message")
+        .innerText = "गलत OTP या लॉगिन समस्या।";
+
+    }
+
+};
+
+
+/* LOGIN STATUS */
+
+onAuthStateChanged(auth, (user) => {
+
+    if(user) {
+
+        document.getElementById("login")
+        .style.display = "none";
+
+        document.getElementById("dashboard")
+        .style.display = "block";
+
+        document.getElementById("logoutBtn")
+        .style.display = "block";
+
+        document.getElementById("userPhone")
+        .innerText = "Mobile: " + user.phoneNumber;
+
+    } else {
+
+        document.getElementById("login")
+        .style.display = "block";
+
+        document.getElementById("dashboard")
+        .style.display = "none";
+
+        document.getElementById("logoutBtn")
+        .style.display = "none";
+
+    }
+
+});
+
+
+/* LOGOUT */
+
+window.logout = async function() {
+
+    await signOut(auth);
+
+    location.reload();
+
+};
+
+</script>
 
 </body>
 </html>
